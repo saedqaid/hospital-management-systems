@@ -1,0 +1,349 @@
+{
+    "timestamp": "2026-09-21 19:27:25",
+    "total": 68,
+    "passed": 68,
+    "failed": 0,
+    "rate": 100,
+    "results": [
+        {
+            "name": "Database singleton returns PDO instance",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Database can execute SELECT 1",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Database hms_db exists with 15 tables",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'roles' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'users' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'departments' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'doctors' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'patients' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'appointments' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'prescriptions' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'prescription_items' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'medicines' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'laboratory_tests' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'laboratory_requests' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'laboratory_results' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'invoices' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'invoice_items' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Table 'audit_logs' exists",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Users table has 9 seeded records",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Roles table has roles",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Doctors table has 3 doctors",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Patients table has at least 5 patients",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Medicines table has 15 medicines",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Departments table has 7 departments",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Password hash verification for Admin@123",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Password hash verification for Doctor@123",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Password hash verification for Patient@123",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "CSRF token generation works",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Router registers and matches routes",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Validator required rule works",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Validator email rule works",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Logger can write to log file",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Session flash messages work",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Model can fetch all users",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Model can find user by ID",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "Model paginate works correctly",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "All doctors reference valid users",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "All patients with user_id reference valid users",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "All appointments reference valid patients and doctors",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: index.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: config\/config.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: config\/database.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: database\/schema.sql",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: database\/seed.sql",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Core\/Database.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Core\/Router.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Core\/Controller.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Core\/Model.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Core\/Session.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Core\/Auth.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Core\/Csrf.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Core\/Validator.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Core\/Logger.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Controllers\/AuthController.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Controllers\/DashboardController.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Controllers\/PatientController.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Controllers\/DoctorController.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Controllers\/AppointmentController.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Controllers\/PrescriptionController.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Controllers\/MedicineController.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Controllers\/LaboratoryController.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Controllers\/BillingController.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Controllers\/ReportController.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: app\/Controllers\/UserController.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: views\/layouts\/app.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: views\/auth\/login.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: views\/dashboard\/index.php",
+            "status": "PASS",
+            "error": ""
+        },
+        {
+            "name": "File exists: assets\/css\/style.css",
+            "status": "PASS",
+            "error": ""
+        }
+    ]
+}

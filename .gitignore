@@ -1,0 +1,6 @@
+﻿graphviz-16.1.0/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/

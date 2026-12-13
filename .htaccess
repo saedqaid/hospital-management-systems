@@ -1,0 +1,21 @@
+RewriteEngine On
+RewriteBase /hms
+
+# Redirect all requests to index.php unless file/dir exists
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Deny access to sensitive files
+<FilesMatch "\.(env|sql|md|json|log|py|ps1)$">
+    Require all denied
+</FilesMatch>
+
+# Deny access to app/ and config/ directories
+<IfModule mod_rewrite.c>
+    RewriteRule ^app/ - [F,L]
+    RewriteRule ^config/ - [F,L]
+    RewriteRule ^database/ - [F,L]
+    RewriteRule ^storage/ - [F,L]
+    RewriteRule ^tests/ - [F,L]
+</IfModule>

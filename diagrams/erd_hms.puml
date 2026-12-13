@@ -1,0 +1,487 @@
+@startuml ERD_HMS_Complete
+' ============================================================
+' ERD - Hospital Management System (HMS)
+' نظام إدارة المستشفى المتكامل - مخطط العلاقات الكاملة
+' ============================================================
+
+hide circle
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam backgroundColor #FAFAFA
+skinparam entity {
+    BackgroundColor #DEEAF1
+    BorderColor #1F497D
+    FontColor #1F497D
+    FontStyle bold
+}
+skinparam arrow {
+    Color #1F497D
+    FontSize 10
+}
+
+' ============================================================
+' USERS & ACCESS CONTROL
+' ============================================================
+entity "users\n(المستخدمون)" as users {
+  * user_id : INT <<PK>>
+  --
+  username    : VARCHAR(50) UNIQUE
+  password    : VARCHAR(255)
+  full_name   : VARCHAR(100)
+  email       : VARCHAR(100) UNIQUE
+  role        : ENUM(admin,receptionist,\ndoctor,lab_tech,\npharmacist,accountant,nurse)
+  is_active   : TINYINT(1)
+  created_at  : DATETIME
+  last_login  : DATETIME
+}
+
+entity "roles\n(الأدوار)" as roles {
+  * role_id : INT <<PK>>
+  --
+  role_name   : VARCHAR(50) UNIQUE
+  description : TEXT
+}
+
+entity "audit_log\n(سجل التدقيق)" as audit_log {
+  * log_id : INT <<PK>>
+  --
+  user_id     : INT <<FK>>
+  action      : VARCHAR(100)
+  table_name  : VARCHAR(50)
+  record_id   : INT
+  old_value   : TEXT
+  new_value   : TEXT
+  ip_address  : VARCHAR(45)
+  created_at  : DATETIME
+}
+
+' ============================================================
+' PATIENTS
+' ============================================================
+entity "patients\n(المرضى)" as patients {
+  * patient_id  : INT <<PK>>
+  --
+  mrn           : VARCHAR(20) UNIQUE
+  full_name     : VARCHAR(100)
+  birth_date    : DATE
+  gender        : ENUM(M,F)
+  phone         : VARCHAR(20) UNIQUE
+  id_number     : VARCHAR(20)
+  blood_type    : ENUM(A+,A-,B+,B-,AB+,AB-,O+,O-)
+  allergies     : TEXT
+  address       : TEXT
+  insurance_id  : INT <<FK>>
+  created_by    : INT <<FK>>
+  created_at    : DATETIME
+}
+
+entity "insurance\n(التأمين الصحي)" as insurance {
+  * insurance_id    : INT <<PK>>
+  --
+  company_name      : VARCHAR(100)
+  policy_number     : VARCHAR(50)
+  coverage_percent  : DECIMAL(5,2)
+  expiry_date       : DATE
+  contact_phone     : VARCHAR(20)
+}
+
+' ============================================================
+' APPOINTMENTS & QUEUE
+' ============================================================
+entity "appointments\n(المواعيد)" as appointments {
+  * appointment_id : INT <<PK>>
+  --
+  patient_id       : INT <<FK>>
+  doctor_id        : INT <<FK>>
+  appointment_dt   : DATETIME
+  type             : ENUM(regular,urgent,follow_up)
+  status           : ENUM(pending,confirmed,\ncompleted,cancelled,no_show)
+  queue_number     : INT
+  notes            : TEXT
+  created_by       : INT <<FK>>
+  created_at       : DATETIME
+}
+
+entity "doctors\n(الأطباء)" as doctors {
+  * doctor_id   : INT <<PK>>
+  --
+  user_id       : INT <<FK>>
+  specialty     : VARCHAR(100)
+  department_id : INT <<FK>>
+  license_no    : VARCHAR(50)
+  phone         : VARCHAR(20)
+  email         : VARCHAR(100)
+  schedule      : TEXT
+}
+
+entity "departments\n(الأقسام)" as departments {
+  * department_id : INT <<PK>>
+  --
+  name          : VARCHAR(100)
+  description   : TEXT
+  head_doctor   : INT <<FK>>
+  floor         : VARCHAR(20)
+  phone_ext     : VARCHAR(10)
+}
+
+' ============================================================
+' CLINICAL ENCOUNTERS
+' ============================================================
+entity "encounters\n(الكشوفات السريرية)" as encounters {
+  * encounter_id    : INT <<PK>>
+  --
+  patient_id        : INT <<FK>>
+  doctor_id         : INT <<FK>>
+  appointment_id    : INT <<FK>>
+  encounter_date    : DATE
+  encounter_type    : ENUM(outpatient,emergency,\ninpatient,follow_up)
+  chief_complaint   : TEXT
+  symptoms          : TEXT
+  diagnosis         : TEXT
+  icd_code          : VARCHAR(20)
+  treatment_plan    : TEXT
+  notes             : TEXT
+  bp_systolic       : INT
+  bp_diastolic      : INT
+  heart_rate        : INT
+  temperature       : DECIMAL(4,1)
+  weight            : DECIMAL(5,2)
+  height            : DECIMAL(5,2)
+  status            : ENUM(open,closed,referred)
+  created_at        : DATETIME
+}
+
+' ============================================================
+' LAB ORDERS & RESULTS
+' ============================================================
+entity "lab_orders\n(طلبات المختبر)" as lab_orders {
+  * lab_order_id  : INT <<PK>>
+  --
+  encounter_id    : INT <<FK>>
+  patient_id      : INT <<FK>>
+  ordered_by      : INT <<FK>>
+  test_type       : VARCHAR(100)
+  test_category   : ENUM(blood,urine,radiology,\nmicrobiology,pathology,other)
+  priority        : ENUM(routine,urgent,stat)
+  status          : ENUM(ordered,in_progress,\ncompleted,verified,cancelled)
+  sample_taken_at : DATETIME
+  result          : TEXT
+  result_value    : DECIMAL(10,3)
+  unit            : VARCHAR(30)
+  normal_range    : VARCHAR(50)
+  notes           : TEXT
+  performed_by    : INT <<FK>>
+  verified_by     : INT <<FK>>
+  verified_at     : DATETIME
+  created_at      : DATETIME
+}
+
+' ============================================================
+' RADIOLOGY
+' ============================================================
+entity "radiology_orders\n(طلبات الأشعة)" as radiology_orders {
+  * radiology_id   : INT <<PK>>
+  --
+  encounter_id     : INT <<FK>>
+  patient_id       : INT <<FK>>
+  ordered_by       : INT <<FK>>
+  scan_type        : VARCHAR(100)
+  body_part        : VARCHAR(100)
+  priority         : ENUM(routine,urgent,stat)
+  status           : ENUM(ordered,scheduled,\nperformed,reported)
+  report           : TEXT
+  radiologist_id   : INT <<FK>>
+  image_path       : VARCHAR(255)
+  performed_at     : DATETIME
+  created_at       : DATETIME
+}
+
+' ============================================================
+' PHARMACY & MEDICATIONS
+' ============================================================
+entity "prescriptions\n(الوصفات الطبية)" as prescriptions {
+  * prescription_id : INT <<PK>>
+  --
+  encounter_id      : INT <<FK>>
+  patient_id        : INT <<FK>>
+  prescribed_by     : INT <<FK>>
+  status            : ENUM(pending,partially_dispensed,\nfully_dispensed,cancelled)
+  notes             : TEXT
+  created_at        : DATETIME
+}
+
+entity "prescription_items\n(بنود الوصفة)" as prescription_items {
+  * item_id         : INT <<PK>>
+  --
+  prescription_id   : INT <<FK>>
+  medication_id     : INT <<FK>>
+  dosage            : VARCHAR(100)
+  frequency         : VARCHAR(50)
+  duration          : VARCHAR(50)
+  quantity_ordered  : INT
+  quantity_dispensed: INT
+  dispensed_by      : INT <<FK>>
+  dispensed_at      : DATETIME
+  notes             : TEXT
+}
+
+entity "medications\n(الأدوية)" as medications {
+  * medication_id  : INT <<PK>>
+  --
+  name             : VARCHAR(150)
+  generic_name     : VARCHAR(150)
+  category         : VARCHAR(100)
+  unit             : VARCHAR(30)
+  dosage_form      : ENUM(tablet,capsule,syrup,\ninjection,cream,drops,other)
+  requires_prescription : TINYINT(1)
+  min_stock_level  : INT
+  is_active        : TINYINT(1)
+}
+
+entity "medication_stock\n(مخزون الأدوية)" as medication_stock {
+  * stock_id       : INT <<PK>>
+  --
+  medication_id    : INT <<FK>>
+  batch_number     : VARCHAR(50)
+  quantity         : INT
+  purchase_price   : DECIMAL(10,2)
+  selling_price    : DECIMAL(10,2)
+  expiry_date      : DATE
+  received_date    : DATE
+  supplier         : VARCHAR(100)
+  created_at       : DATETIME
+}
+
+' ============================================================
+' INPATIENT / ADMISSION
+' ============================================================
+entity "beds\n(الأسرة)" as beds {
+  * bed_id       : INT <<PK>>
+  --
+  room_number    : VARCHAR(20)
+  ward           : VARCHAR(50)
+  bed_type       : ENUM(general,ICU,emergency,\nprivate,semi_private)
+  status         : ENUM(available,occupied,maintenance)
+  floor          : VARCHAR(10)
+  department_id  : INT <<FK>>
+}
+
+entity "admissions\n(التنويم)" as admissions {
+  * admission_id   : INT <<PK>>
+  --
+  patient_id       : INT <<FK>>
+  encounter_id     : INT <<FK>>
+  doctor_id        : INT <<FK>>
+  bed_id           : INT <<FK>>
+  admission_date   : DATETIME
+  discharge_date   : DATETIME
+  discharge_reason : TEXT
+  diagnosis        : TEXT
+  status           : ENUM(active,discharged,transferred)
+  notes            : TEXT
+  admitted_by      : INT <<FK>>
+}
+
+' ============================================================
+' EMERGENCY / TRIAGE
+' ============================================================
+entity "triage\n(فرز الطوارئ)" as triage {
+  * triage_id      : INT <<PK>>
+  --
+  patient_id       : INT <<FK>>
+  encounter_id     : INT <<FK>>
+  triage_level     : ENUM(immediate,urgent,\nless_urgent,non_urgent)
+  chief_complaint  : TEXT
+  bp              : VARCHAR(20)
+  heart_rate      : INT
+  temperature     : DECIMAL(4,1)
+  spo2            : INT
+  gcs_score       : INT
+  pain_scale      : INT
+  triaged_by      : INT <<FK>>
+  triaged_at      : DATETIME
+}
+
+' ============================================================
+' ICU
+' ============================================================
+entity "icu_monitoring\n(مراقبة العناية المركزة)" as icu_monitoring {
+  * monitor_id    : INT <<PK>>
+  --
+  admission_id    : INT <<FK>>
+  patient_id      : INT <<FK>>
+  recorded_by     : INT <<FK>>
+  bp_systolic     : INT
+  bp_diastolic    : INT
+  heart_rate      : INT
+  spo2            : INT
+  temperature     : DECIMAL(4,1)
+  gcs_score       : INT
+  ventilator      : TINYINT(1)
+  vasopressors    : TINYINT(1)
+  notes           : TEXT
+  recorded_at     : DATETIME
+}
+
+' ============================================================
+' BLOOD BANK
+' ============================================================
+entity "blood_bank\n(بنك الدم)" as blood_bank {
+  * blood_id      : INT <<PK>>
+  --
+  blood_type      : ENUM(A+,A-,B+,B-,AB+,AB-,O+,O-)
+  units_available : INT
+  expiry_date     : DATE
+  donor_name      : VARCHAR(100)
+  collected_at    : DATETIME
+  status          : ENUM(available,reserved,used,expired)
+}
+
+entity "blood_requests\n(طلبات الدم)" as blood_requests {
+  * request_id    : INT <<PK>>
+  --
+  patient_id      : INT <<FK>>
+  encounter_id    : INT <<FK>>
+  requested_by    : INT <<FK>>
+  blood_id        : INT <<FK>>
+  blood_type      : VARCHAR(5)
+  units_requested : INT
+  urgency         : ENUM(routine,urgent,emergency)
+  status          : ENUM(pending,approved,dispensed,rejected)
+  dispensed_at    : DATETIME
+}
+
+' ============================================================
+' BILLING & FINANCE
+' ============================================================
+entity "invoices\n(الفواتير)" as invoices {
+  * invoice_id      : INT <<PK>>
+  --
+  patient_id        : INT <<FK>>
+  encounter_id      : INT <<FK>>
+  insurance_id      : INT <<FK>>
+  subtotal          : DECIMAL(10,2)
+  discount_amount   : DECIMAL(10,2)
+  tax_amount        : DECIMAL(10,2)
+  insurance_amount  : DECIMAL(10,2)
+  total_amount      : DECIMAL(10,2)
+  paid_amount       : DECIMAL(10,2)
+  remaining_amount  : DECIMAL(10,2)
+  status            : ENUM(draft,issued,partially_paid,\npaid,cancelled,refunded)
+  due_date          : DATE
+  issued_by         : INT <<FK>>
+  created_at        : DATETIME
+}
+
+entity "invoice_items\n(بنود الفاتورة)" as invoice_items {
+  * item_id       : INT <<PK>>
+  --
+  invoice_id      : INT <<FK>>
+  service_type    : ENUM(consultation,lab_test,\nradiology,medication,\nroom,procedure,other)
+  description     : VARCHAR(200)
+  quantity        : INT
+  unit_price      : DECIMAL(10,2)
+  total_price     : DECIMAL(10,2)
+  ref_id          : INT
+}
+
+entity "payments\n(المدفوعات)" as payments {
+  * payment_id    : INT <<PK>>
+  --
+  invoice_id      : INT <<FK>>
+  patient_id      : INT <<FK>>
+  amount          : DECIMAL(10,2)
+  payment_method  : ENUM(cash,card,insurance,\ntransfer,cheque)
+  reference_no    : VARCHAR(100)
+  notes           : TEXT
+  received_by     : INT <<FK>>
+  paid_at         : DATETIME
+}
+
+' ============================================================
+' RELATIONS / العلاقات
+' ============================================================
+
+' Users & Access
+users }|--|| roles : "له دور"
+users ||--o{ audit_log : "يُسجَّل"
+
+' Patients
+patients }o--|| insurance : "يملك تأمين"
+patients }o--|| users : "أنشأه"
+
+' Doctors & Departments
+doctors ||--|| users : "حساب مستخدم"
+doctors }o--|| departments : "ينتمي لقسم"
+departments }o--o| doctors : "رئيس القسم"
+
+' Appointments
+appointments }o--|| patients : "للمريض"
+appointments }o--|| doctors : "مع الطبيب"
+appointments }o--|| users : "أنشأه"
+
+' Encounters
+encounters }o--|| patients : "للمريض"
+encounters }o--|| doctors : "يُجريها"
+encounters }o--o| appointments : "مرتبطة بموعد"
+
+' Lab
+lab_orders }o--|| encounters : "ضمن الكشف"
+lab_orders }o--|| patients : "للمريض"
+lab_orders }o--|| users : "طلبها"
+lab_orders }o--o| users : "أجراها"
+lab_orders }o--o| users : "اعتمدها"
+
+' Radiology
+radiology_orders }o--|| encounters : "ضمن الكشف"
+radiology_orders }o--|| patients : "للمريض"
+radiology_orders }o--|| users : "طلبها"
+radiology_orders }o--o| users : "أشعة الطبيب"
+
+' Prescriptions
+prescriptions }o--|| encounters : "ضمن الكشف"
+prescriptions }o--|| patients : "للمريض"
+prescriptions }o--|| users : "وصفها"
+prescription_items }o--|| prescriptions : "بند في"
+prescription_items }o--|| medications : "دواء"
+prescription_items }o--o| users : "صرفها"
+
+' Medication Stock
+medication_stock }o--|| medications : "مخزون لدواء"
+
+' Beds & Admissions
+beds }o--|| departments : "في قسم"
+admissions }o--|| patients : "للمريض"
+admissions }o--|| encounters : "ضمن الكشف"
+admissions }o--|| doctors : "مسؤول"
+admissions }o--|| beds : "في سرير"
+admissions }o--|| users : "أضافه"
+
+' Triage
+triage }o--|| patients : "للمريض"
+triage }o--|| encounters : "ضمن الكشف"
+triage }o--|| users : "أجراه"
+
+' ICU
+icu_monitoring }o--|| admissions : "لتنويم"
+icu_monitoring }o--|| patients : "للمريض"
+icu_monitoring }o--|| users : "سجّله"
+
+' Blood Bank
+blood_requests }o--|| patients : "للمريض"
+blood_requests }o--|| encounters : "ضمن الكشف"
+blood_requests }o--|| users : "طلبه"
+blood_requests }o--|| blood_bank : "من المخزون"
+
+' Billing
+invoices }o--|| patients : "للمريض"
+invoices }o--|| encounters : "ضمن الكشف"
+invoices }o--o| insurance : "تأمين"
+invoices }o--|| users : "أصدرها"
+invoice_items }o--|| invoices : "بند في"
+payments }o--|| invoices : "سداد لـ"
+payments }o--|| patients : "من مريض"
+payments }o--|| users : "استلمها"
+
+@enduml

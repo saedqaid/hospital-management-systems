@@ -1,0 +1,4463 @@
+{
+    "tableStats": {
+        "admissions": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "admission_number",
+                    "Type": "varchar(30)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "doctor_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "bed_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "admission_type",
+                    "Type": "enum('Emergency','Elective','Transfer')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Elective",
+                    "Extra": ""
+                },
+                {
+                    "Field": "reason",
+                    "Type": "text",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "admission_date",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "discharge_date",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "discharge_summary",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "discharge_condition",
+                    "Type": "enum('Recovered','Improved','Unchanged','Transferred','Died','AMA')",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Admitted','Discharged','Transferred','Cancelled')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Admitted",
+                    "Extra": ""
+                },
+                {
+                    "Field": "admitted_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "discharged_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": "on update current_timestamp()"
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "bed_id",
+                    "REFERENCED_TABLE_NAME": "beds",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "doctor_id",
+                    "REFERENCED_TABLE_NAME": "doctors",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "appointments": {
+            "rows": 7,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "doctor_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "appointment_date",
+                    "Type": "date",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "appointment_time",
+                    "Type": "time",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "duration_minutes",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "30",
+                    "Extra": ""
+                },
+                {
+                    "Field": "queue_number",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "reason",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Scheduled','Confirmed','Checked-In','Waiting','In Consultation','Completed','Cancelled','No-Show')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Scheduled",
+                    "Extra": ""
+                },
+                {
+                    "Field": "checked_in_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "notes",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": "on update current_timestamp()"
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "created_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "doctor_id",
+                    "REFERENCED_TABLE_NAME": "doctors",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "audit_logs": {
+            "rows": 9,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "bigint(20) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "user_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "action",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "module",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "record_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "ip_address",
+                    "Type": "varchar(45)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "user_agent",
+                    "Type": "varchar(500)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "details",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "user_id",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "beds": {
+            "rows": 17,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "room_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "bed_number",
+                    "Type": "varchar(20)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Available','Occupied','Reserved','Maintenance')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Available",
+                    "Extra": ""
+                },
+                {
+                    "Field": "notes",
+                    "Type": "varchar(255)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "room_id",
+                    "REFERENCED_TABLE_NAME": "rooms",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "clinical_diagnoses": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "encounter_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "icd10_code",
+                    "Type": "varchar(20)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "diagnosis_name",
+                    "Type": "varchar(255)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "diagnosis_type",
+                    "Type": "enum('Primary','Secondary','Differential','Provisional')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Primary",
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Active','Resolved','Chronic')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "notes",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "diagnosed_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "encounter_id",
+                    "REFERENCED_TABLE_NAME": "clinical_encounters",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "clinical_encounters": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "doctor_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "appointment_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "encounter_type",
+                    "Type": "enum('Outpatient','Emergency','Inpatient','FollowUp','Teleconsultation')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Outpatient",
+                    "Extra": ""
+                },
+                {
+                    "Field": "chief_complaint",
+                    "Type": "text",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "history_of_present_illness",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "physical_examination",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "clinical_assessment",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "treatment_plan",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "follow_up_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('In-Progress','Completed','Cancelled')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "In-Progress",
+                    "Extra": ""
+                },
+                {
+                    "Field": "encounter_datetime",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "completed_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "appointment_id",
+                    "REFERENCED_TABLE_NAME": "appointments",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "doctor_id",
+                    "REFERENCED_TABLE_NAME": "doctors",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "departments": {
+            "rows": 7,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "name",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "head_user_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "phone",
+                    "Type": "varchar(20)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "location",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "head_user_id",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "doctors": {
+            "rows": 3,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "user_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "department_id",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "specialization",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "license_number",
+                    "Type": "varchar(80)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "qualification",
+                    "Type": "varchar(255)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "years_experience",
+                    "Type": "tinyint(3) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "consultation_fee",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "room_number",
+                    "Type": "varchar(20)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "bio",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "available_days",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "available_from",
+                    "Type": "time",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "available_to",
+                    "Type": "time",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": "on update current_timestamp()"
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "department_id",
+                    "REFERENCED_TABLE_NAME": "departments",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "user_id",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "emergency_visits": {
+            "rows": 1,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "triage_level",
+                    "Type": "enum('Level1-Resuscitation','Level2-Emergent','Level3-Urgent','Level4-LessUrgent','Level5-NonUrgent')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Level3-Urgent",
+                    "Extra": ""
+                },
+                {
+                    "Field": "arrival_mode",
+                    "Type": "enum('Ambulance','Walk-in','Police','Transfer')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Walk-in",
+                    "Extra": ""
+                },
+                {
+                    "Field": "chief_complaint",
+                    "Type": "text",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "triage_nurse_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "assigned_doctor_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Triage','Waiting','Under-Treatment','Admitted','Discharged','Transferred','Deceased')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Triage",
+                    "Extra": ""
+                },
+                {
+                    "Field": "disposition_notes",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "arrival_datetime",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "disposition_datetime",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "assigned_doctor_id",
+                    "REFERENCED_TABLE_NAME": "doctors",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "triage_nurse_id",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "insurance_claims": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "claim_number",
+                    "Type": "varchar(40)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "invoice_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "company_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "plan_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "total_claimed_amount",
+                    "Type": "decimal(12,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "approved_amount",
+                    "Type": "decimal(12,2)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "patient_share_amount",
+                    "Type": "decimal(12,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Draft','Submitted','Under-Review','Approved','Partially-Approved','Rejected')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Draft",
+                    "Extra": ""
+                },
+                {
+                    "Field": "rejection_reason",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "submitted_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "adjudicated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "company_id",
+                    "REFERENCED_TABLE_NAME": "insurance_companies",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "invoice_id",
+                    "REFERENCED_TABLE_NAME": "invoices",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "plan_id",
+                    "REFERENCED_TABLE_NAME": "insurance_plans",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "insurance_companies": {
+            "rows": 4,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "name",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "code",
+                    "Type": "varchar(50)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "phone",
+                    "Type": "varchar(30)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "email",
+                    "Type": "varchar(150)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "portal_url",
+                    "Type": "varchar(255)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Active','Inactive')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "insurance_plans": {
+            "rows": 13,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "company_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "plan_name",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "coverage_percentage",
+                    "Type": "decimal(5,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "80.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "max_annual_limit",
+                    "Type": "decimal(12,2)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "copay_amount",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "deductible",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Active','Inactive')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Active",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "company_id",
+                    "REFERENCED_TABLE_NAME": "insurance_companies",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "inventory_transactions": {
+            "rows": 3,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "medicine_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "batch_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "transaction_type",
+                    "Type": "enum('Receipt','Dispense','Return','Adjustment','Damage','Expiry-Disposal')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "quantity",
+                    "Type": "int(11)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "unit_price",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "reference_type",
+                    "Type": "varchar(50)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "reference_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "performed_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "notes",
+                    "Type": "varchar(255)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "batch_id",
+                    "REFERENCED_TABLE_NAME": "medicine_batches",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "medicine_id",
+                    "REFERENCED_TABLE_NAME": "medicines",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "performed_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "invoice_items": {
+            "rows": 22,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "invoice_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "item_type",
+                    "Type": "enum('Consultation','Medication','Lab Test','Room Charge','Other')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "varchar(255)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "quantity",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "1",
+                    "Extra": ""
+                },
+                {
+                    "Field": "unit_price",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "total_price",
+                    "Type": "decimal(12,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "invoice_id",
+                    "REFERENCED_TABLE_NAME": "invoices",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "invoices": {
+            "rows": 6,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "invoice_number",
+                    "Type": "varchar(30)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "appointment_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "subtotal",
+                    "Type": "decimal(12,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "discount",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "tax",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "total_amount",
+                    "Type": "decimal(12,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "amount_paid",
+                    "Type": "decimal(12,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "payment_status",
+                    "Type": "enum('Unpaid','Partial','Paid','Cancelled')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Unpaid",
+                    "Extra": ""
+                },
+                {
+                    "Field": "payment_method",
+                    "Type": "enum('Cash','Card','Insurance','Bank Transfer')",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "issued_date",
+                    "Type": "date",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "due_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "paid_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "notes",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": "on update current_timestamp()"
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "appointment_id",
+                    "REFERENCED_TABLE_NAME": "appointments",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "created_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "laboratory_requests": {
+            "rows": 7,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "doctor_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "appointment_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "test_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "requested_date",
+                    "Type": "date",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "priority",
+                    "Type": "enum('Routine','Urgent','Stat')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Routine",
+                    "Extra": ""
+                },
+                {
+                    "Field": "clinical_notes",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Pending','Sample-Collected','Processing','Completed','Verified','Cancelled')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Pending",
+                    "Extra": ""
+                },
+                {
+                    "Field": "technician_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "sample_collected_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "sample_collected_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": "on update current_timestamp()"
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "appointment_id",
+                    "REFERENCED_TABLE_NAME": "appointments",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "sample_collected_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "doctor_id",
+                    "REFERENCED_TABLE_NAME": "doctors",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "technician_id",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "test_id",
+                    "REFERENCED_TABLE_NAME": "laboratory_tests",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "laboratory_results": {
+            "rows": 6,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "request_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "result_value",
+                    "Type": "text",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "result_unit",
+                    "Type": "varchar(50)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "is_abnormal",
+                    "Type": "tinyint(1)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "flag",
+                    "Type": "enum('Normal','High','Low','Abnormal','Critical')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Normal",
+                    "Extra": ""
+                },
+                {
+                    "Field": "technician_notes",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "reported_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "verified_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "reported_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "verified_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "reported_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "request_id",
+                    "REFERENCED_TABLE_NAME": "laboratory_requests",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "verified_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "laboratory_tests": {
+            "rows": 12,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "name",
+                    "Type": "varchar(200)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "category",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "normal_range",
+                    "Type": "varchar(200)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "unit",
+                    "Type": "varchar(50)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "price",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "turnaround_hours",
+                    "Type": "tinyint(3) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "24",
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Active','Inactive')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "medical_services": {
+            "rows": 9,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "name",
+                    "Type": "varchar(200)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "code",
+                    "Type": "varchar(50)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "category",
+                    "Type": "enum('Consultation','Laboratory','Radiology','Nursing','Surgery','Inpatient','Emergency','Pharmacy','Other')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Other",
+                    "Extra": ""
+                },
+                {
+                    "Field": "standard_price",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Active','Inactive')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Active",
+                    "Extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "medication_administrations": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "admission_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "prescription_item_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "medicine_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "dose_given",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "route",
+                    "Type": "enum('Oral','IV','IM','SC','Inhalation','Topical','Rectal','Other')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Oral",
+                    "Extra": ""
+                },
+                {
+                    "Field": "scheduled_time",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "administered_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "administered_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Scheduled','Given','Missed','Refused','Withheld')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Scheduled",
+                    "Extra": ""
+                },
+                {
+                    "Field": "reason_if_not_given",
+                    "Type": "varchar(255)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "notes",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "admission_id",
+                    "REFERENCED_TABLE_NAME": "admissions",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "administered_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "medicine_id",
+                    "REFERENCED_TABLE_NAME": "medicines",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "medicine_batches": {
+            "rows": 9,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "medicine_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "supplier_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "batch_number",
+                    "Type": "varchar(80)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "manufacture_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "expiry_date",
+                    "Type": "date",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "purchase_price",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "selling_price",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "quantity_received",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "quantity_remaining",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Available','Depleted','Expired','Quarantined')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Available",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "medicine_id",
+                    "REFERENCED_TABLE_NAME": "medicines",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "supplier_id",
+                    "REFERENCED_TABLE_NAME": "suppliers",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "medicines": {
+            "rows": 15,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "generic_name",
+                    "Type": "varchar(200)",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "brand_name",
+                    "Type": "varchar(200)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "category",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "dosage_form",
+                    "Type": "enum('Tablet','Capsule','Syrup','Injection','Cream','Drops','Inhaler','Suppository','Patch','Other')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Tablet",
+                    "Extra": ""
+                },
+                {
+                    "Field": "strength",
+                    "Type": "varchar(50)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "unit",
+                    "Type": "varchar(30)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Tablet",
+                    "Extra": ""
+                },
+                {
+                    "Field": "unit_price",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "stock_quantity",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "reorder_level",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "10",
+                    "Extra": ""
+                },
+                {
+                    "Field": "expiry_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "manufacturer",
+                    "Type": "varchar(200)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Available','Out of Stock','Discontinued')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Available",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": "on update current_timestamp()"
+                }
+            ],
+            "fks": []
+        },
+        "notifications": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "user_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "title",
+                    "Type": "varchar(200)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "message",
+                    "Type": "text",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "type",
+                    "Type": "enum('Info','Warning','Alert','Success')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Info",
+                    "Extra": ""
+                },
+                {
+                    "Field": "link_url",
+                    "Type": "varchar(255)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "is_read",
+                    "Type": "tinyint(1)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "read_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "user_id",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "nursing_notes": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "admission_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "nurse_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "note_type",
+                    "Type": "enum('General','Shift-Handover','Incident','Physician-Call','Progress')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "General",
+                    "Extra": ""
+                },
+                {
+                    "Field": "content",
+                    "Type": "text",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "admission_id",
+                    "REFERENCED_TABLE_NAME": "admissions",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "nurse_id",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "operating_theatres": {
+            "rows": 6,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "name",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "room_number",
+                    "Type": "varchar(30)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "theatre_type",
+                    "Type": "enum('General','Cardiothoracic','Orthopedic','Neurosurgery','Ophthalmic','Minor')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "General",
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Available','Occupied','Cleaning','Maintenance')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Available",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "patient_allergies": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "allergen",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "allergy_type",
+                    "Type": "enum('Medication','Food','Environmental','Other')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Medication",
+                    "Extra": ""
+                },
+                {
+                    "Field": "severity",
+                    "Type": "enum('Mild','Moderate','Severe','Life-Threatening')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Moderate",
+                    "Extra": ""
+                },
+                {
+                    "Field": "reaction",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "identified_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "created_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "patient_queues": {
+            "rows": 8,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "appointment_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "doctor_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "queue_date",
+                    "Type": "date",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "queue_number",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Waiting','Called','In-Consultation','Completed','Skipped','No-Show')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Waiting",
+                    "Extra": ""
+                },
+                {
+                    "Field": "called_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "completed_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "appointment_id",
+                    "REFERENCED_TABLE_NAME": "appointments",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "doctor_id",
+                    "REFERENCED_TABLE_NAME": "doctors",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "patients": {
+            "rows": 5,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "user_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "patient_number",
+                    "Type": "varchar(20)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "first_name",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "last_name",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "date_of_birth",
+                    "Type": "date",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "gender",
+                    "Type": "enum('Male','Female','Other')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "national_id",
+                    "Type": "varchar(50)",
+                    "Null": "YES",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "phone",
+                    "Type": "varchar(20)",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "email",
+                    "Type": "varchar(150)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "address",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "blood_type",
+                    "Type": "enum('A+','A-','B+','B-','AB+','AB-','O+','O-','Unknown')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Unknown",
+                    "Extra": ""
+                },
+                {
+                    "Field": "allergies",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "chronic_conditions",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "emergency_contact_name",
+                    "Type": "varchar(150)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "emergency_contact_phone",
+                    "Type": "varchar(20)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "insurance_provider",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "insurance_number",
+                    "Type": "varchar(80)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Active','Inactive','Discharged','Deceased')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "registered_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": "on update current_timestamp()"
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "registered_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "user_id",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "permissions": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "module",
+                    "Type": "varchar(50)",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "action",
+                    "Type": "varchar(50)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "slug",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "display_name",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "varchar(255)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "prescription_dispensings": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "prescription_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "prescription_item_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "batch_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "quantity_dispensed",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "pharmacist_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "dispensed_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Dispensed','Returned')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Dispensed",
+                    "Extra": ""
+                },
+                {
+                    "Field": "notes",
+                    "Type": "varchar(255)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "batch_id",
+                    "REFERENCED_TABLE_NAME": "medicine_batches",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "prescription_item_id",
+                    "REFERENCED_TABLE_NAME": "prescription_items",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "pharmacist_id",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "prescription_id",
+                    "REFERENCED_TABLE_NAME": "prescriptions",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "prescription_items": {
+            "rows": 5,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "prescription_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "medicine_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "dosage",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "frequency",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "duration_days",
+                    "Type": "tinyint(3) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "7",
+                    "Extra": ""
+                },
+                {
+                    "Field": "quantity",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "1",
+                    "Extra": ""
+                },
+                {
+                    "Field": "instructions",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "medicine_id",
+                    "REFERENCED_TABLE_NAME": "medicines",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "prescription_id",
+                    "REFERENCED_TABLE_NAME": "prescriptions",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "prescriptions": {
+            "rows": 2,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "doctor_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "appointment_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "diagnosis",
+                    "Type": "text",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "notes",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "issued_date",
+                    "Type": "date",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Active','Fulfilled','Cancelled')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": "on update current_timestamp()"
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "appointment_id",
+                    "REFERENCED_TABLE_NAME": "appointments",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "doctor_id",
+                    "REFERENCED_TABLE_NAME": "doctors",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "radiology_reports": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "request_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "findings",
+                    "Type": "text",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "impression",
+                    "Type": "text",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "recommendations",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "image_file_path",
+                    "Type": "varchar(255)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "reported_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "verified_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "verified_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "reported_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "reported_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "request_id",
+                    "REFERENCED_TABLE_NAME": "radiology_requests",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "verified_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "radiology_requests": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "doctor_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "test_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "appointment_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "encounter_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "priority",
+                    "Type": "enum('Routine','Urgent','Stat')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Routine",
+                    "Extra": ""
+                },
+                {
+                    "Field": "clinical_indication",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "requested_date",
+                    "Type": "date",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Ordered','Scheduled','Performed','Reported','Verified','Cancelled')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Ordered",
+                    "Extra": ""
+                },
+                {
+                    "Field": "radiologist_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": "on update current_timestamp()"
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "doctor_id",
+                    "REFERENCED_TABLE_NAME": "doctors",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "radiologist_id",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "test_id",
+                    "REFERENCED_TABLE_NAME": "radiology_tests",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "radiology_tests": {
+            "rows": 4,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "name",
+                    "Type": "varchar(200)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "modality",
+                    "Type": "enum('X-Ray','CT-Scan','MRI','Ultrasound','Fluoroscopy','Mammography','DEXA')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "X-Ray",
+                    "Extra": ""
+                },
+                {
+                    "Field": "body_part",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "price",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Active','Inactive')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "role_permissions": {
+            "rows": 0,
+            "cols": [
+                {
+                    "Field": "role_id",
+                    "Type": "tinyint(3) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "permission_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "permission_id",
+                    "REFERENCED_TABLE_NAME": "permissions",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "role_id",
+                    "REFERENCED_TABLE_NAME": "roles",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "roles": {
+            "rows": 11,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "tinyint(3) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "name",
+                    "Type": "varchar(50)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "display_name",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "varchar(255)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "rooms": {
+            "rows": 4,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "ward_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "room_number",
+                    "Type": "varchar(30)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "room_type",
+                    "Type": "enum('General','Semi-Private','Private','ICU','Isolation')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "General",
+                    "Extra": ""
+                },
+                {
+                    "Field": "daily_rate",
+                    "Type": "decimal(10,2)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0.00",
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Available','Occupied','Cleaning','Maintenance')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Available",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "ward_id",
+                    "REFERENCED_TABLE_NAME": "wards",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "suppliers": {
+            "rows": 5,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "name",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "contact_person",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "phone",
+                    "Type": "varchar(30)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "email",
+                    "Type": "varchar(150)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "address",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "tax_number",
+                    "Type": "varchar(50)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Active','Inactive')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": []
+        },
+        "surgeries": {
+            "rows": 1,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "surgery_number",
+                    "Type": "varchar(30)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "lead_surgeon_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "anesthesiologist_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "theatre_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "procedure_name",
+                    "Type": "varchar(255)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "scheduled_date",
+                    "Type": "date",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "scheduled_start_time",
+                    "Type": "time",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "scheduled_end_time",
+                    "Type": "time",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "actual_start_time",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "actual_end_time",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "pre_op_diagnosis",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "post_op_diagnosis",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "operation_notes",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "complications",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Scheduled','In-Progress','Completed','Cancelled','Postponed')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Scheduled",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": "on update current_timestamp()"
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "anesthesiologist_id",
+                    "REFERENCED_TABLE_NAME": "doctors",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "lead_surgeon_id",
+                    "REFERENCED_TABLE_NAME": "doctors",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "theatre_id",
+                    "REFERENCED_TABLE_NAME": "operating_theatres",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "users": {
+            "rows": 9,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "role_id",
+                    "Type": "tinyint(3) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "first_name",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "last_name",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "email",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "password_hash",
+                    "Type": "varchar(255)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "phone",
+                    "Type": "varchar(20)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "gender",
+                    "Type": "enum('Male','Female','Other')",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "date_of_birth",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "address",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "avatar",
+                    "Type": "varchar(255)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Active','Inactive','Suspended')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "Active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "last_login",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": "on update current_timestamp()"
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "role_id",
+                    "REFERENCED_TABLE_NAME": "roles",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "vital_signs": {
+            "rows": 1,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "patient_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "encounter_id",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "temperature_c",
+                    "Type": "decimal(4,1)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "systolic_bp",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "diastolic_bp",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "pulse_rate",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "respiratory_rate",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "oxygen_saturation",
+                    "Type": "decimal(4,1)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "weight_kg",
+                    "Type": "decimal(5,2)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "height_cm",
+                    "Type": "decimal(5,2)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "bmi",
+                    "Type": "decimal(4,1)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "blood_glucose_mg",
+                    "Type": "decimal(5,1)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "recorded_by",
+                    "Type": "int(10) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "recorded_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "encounter_id",
+                    "REFERENCED_TABLE_NAME": "clinical_encounters",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "patient_id",
+                    "REFERENCED_TABLE_NAME": "patients",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "COLUMN_NAME": "recorded_by",
+                    "REFERENCED_TABLE_NAME": "users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        },
+        "wards": {
+            "rows": 3,
+            "cols": [
+                {
+                    "Field": "id",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "name",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "department_id",
+                    "Type": "smallint(5) unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "gender",
+                    "Type": "enum('Male','Female','Mixed','Pediatric')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Mixed",
+                    "Extra": ""
+                },
+                {
+                    "Field": "floor_number",
+                    "Type": "varchar(20)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "total_capacity",
+                    "Type": "int(10) unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('Active','Maintenance','Closed')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "Active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "current_timestamp()",
+                    "Extra": ""
+                }
+            ],
+            "fks": [
+                {
+                    "COLUMN_NAME": "department_id",
+                    "REFERENCED_TABLE_NAME": "departments",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ]
+        }
+    },
+    "roles": [
+        {
+            "id": 1,
+            "name": "admin",
+            "display_name": "System Administrator"
+        },
+        {
+            "id": 2,
+            "name": "doctor",
+            "display_name": "Doctor"
+        },
+        {
+            "id": 3,
+            "name": "patient",
+            "display_name": "Patient"
+        },
+        {
+            "id": 4,
+            "name": "lab_staff",
+            "display_name": "Laboratory Staff"
+        },
+        {
+            "id": 5,
+            "name": "pharmacist",
+            "display_name": "Pharmacist"
+        },
+        {
+            "id": 6,
+            "name": "receptionist",
+            "display_name": "Receptionist"
+        },
+        {
+            "id": 7,
+            "name": "super_admin",
+            "display_name": "Ù…Ø¯ÙŠØ± Ø§Ù„Ù†Ø¸Ø§Ù… Ø§Ù„Ø£Ø¹Ù„Ù‰"
+        },
+        {
+            "id": 8,
+            "name": "nurse",
+            "display_name": "ØªÙ…Ø±ÙŠØ¶"
+        },
+        {
+            "id": 9,
+            "name": "radiologist",
+            "display_name": "Ø£Ø®ØµØ§Ø¦ÙŠ Ø£Ø´Ø¹Ø©"
+        },
+        {
+            "id": 10,
+            "name": "accountant",
+            "display_name": "Ù…Ø­Ø§Ø³Ø¨ Ù…Ø§Ù„ÙŠ"
+        },
+        {
+            "id": 11,
+            "name": "storekeeper",
+            "display_name": "Ø£Ù…ÙŠÙ† Ù…Ø³ØªÙˆØ¯Ø¹"
+        }
+    ],
+    "permissions": [],
+    "routesCount": 126,
+    "controllersCount": 19,
+    "modelsCount": 12,
+    "viewsCount": 55
+}
