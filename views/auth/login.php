@@ -94,6 +94,7 @@
 
         <div class="card-footer bg-light border-0 py-3 text-center text-muted small rounded-bottom-4">
             <span>&copy; <?= date('Y') ?> <?= htmlspecialchars(defined('APP_NAME_AR') ? APP_NAME_AR : 'نظام إدارة المستشفى') ?> - جميع الحقوق محفوظة</span>
+            <div class="mt-1">تصميم وتحليل النظام: سعيد عبدالقادر الصبري | MIT License © 2026</div>
         </div>
     </div>
 

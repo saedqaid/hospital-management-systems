@@ -1,3 +1,8 @@
+## حقوق الملكية والتطوير (Credits & Copyright)
+
+- تحليل وتصميم وتطوير النظام: سعيد عبدالقادر الصبري (Saeed Abdulqader Al-Sabry).
+- المشروع مرخص بموجب رخصة MIT (MIT License © 2026 Saeed Abdulqader Al-Sabry).
+
 # 🏥 Hospital Management System (HMS)
 # نظام إدارة المستشفى
 
@@ -104,7 +109,7 @@ HospitalManagementSystem/
 - ✅ Password Security: bcrypt `password_hash()`
 - ✅ Session Security: strict mode, httponly, 30-min timeout
 - ✅ RBAC: Role-Based Access Control
-- ✅ Directory Protection: `.htaccess`
+- ✅ Directory Protection: `.htaccess`          
 
 ---
 
@@ -133,3 +138,10 @@ C:\xampp\php\php.exe tests\run_tests.php
 ## 🗄️ قاعدة البيانات
 
 **15 جدول:** roles, users, departments, doctors, patients, appointments, prescriptions, prescription_items, medicines, laboratory_tests, laboratory_requests, laboratory_results, invoices, invoice_items, audit_logs
+
+---
+
+## حقوق الملكية والتطوير (Credits & Copyright)
+
+- تحليل وتصميم وتطوير النظام: سعيد عبدالقادر الصبري (Saeed Abdulqader Al-Sabry).
+- المشروع مرخص بموجب رخصة MIT (MIT License © 2026 Saeed Abdulqader Al-Sabry).

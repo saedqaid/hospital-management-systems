@@ -1,4 +1,7 @@
 <?php
+/**
+ * System design and analysis: Saeed Abdulqader Al-Sabry (سعيد عبدالقادر الصبري).
+ */
 namespace App\Core;
 
 /**

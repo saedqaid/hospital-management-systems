@@ -123,6 +123,9 @@
             <!-- Main Content -->
             <?= $content ?>
         </div>
+        <footer class="text-center text-muted small py-2">
+            تصميم وتحليل النظام: سعيد عبدالقادر الصبري | MIT License © 2026
+        </footer>
     </div>
 </div>
 <?php else: ?>

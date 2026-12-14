@@ -2,6 +2,7 @@
 /**
  * Hospital Management System - Front Controller
  * All requests are routed through this file.
+ * System design and analysis: Saeed Abdulqader Al-Sabry (سعيد عبدالقادر الصبري).
  */
 
 // Load configuration
